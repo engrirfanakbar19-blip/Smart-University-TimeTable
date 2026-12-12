@@ -1,0 +1,14 @@
+# Environment variables
+backend/.env
+
+# Google OAuth credentials
+backend/.tokens.json
+
+# Node.js dependencies
+backend/node_modules/
+
+# Private student database
+backend/timetable.db
+Proposal-Irfan_56.docx
+# Private project notes
+\# SMART UNIVERSITY TIMETABLE SYSTEM.txt

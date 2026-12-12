@@ -1,0 +1,106 @@
+
+### GET - Retrieve all lectures
+GET http://localhost:5000/api/classes
+
+
+### POST - Add first lecture
+POST http://localhost:5000/api/classes
+Content-Type: application/json
+
+{
+    "subject": "Database Systems",
+    "teacher": "Mr. Ali",
+    "room": "Lab 2",
+    "day": "monday",
+    "time": "10:00 AM - 11:00 AM"
+}
+
+### POST - Test room conflict
+POST http://localhost:5000/api/classes
+Content-Type: application/json
+
+{
+    "subject": "Database Systems",
+    "teacher": "Mr. Ali",
+    "room": "Lab 2",
+    "day": "monday",
+    "time": "10:00 AM - 11:00 AM"
+}
+
+
+### DELETE - Delete an existing lecture
+DELETE http://localhost:5000/api/classes
+
+### POST - Register a new student
+POST http://localhost:5000/api/students
+Content-Type: application/json
+
+{
+    "name": "Ali Ahmed",
+    "email": "ali.ahmed@example.com",
+    "section": "BSCS-1A"
+}
+
+### GET - Retrieve all registered students
+GET http://localhost:5000/api/students
+
+
+### GET - Retrieve students by section
+GET http://localhost:5000/api/students/section/BSCS-1A
+
+### DELETE - Remove a student
+DELETE http://localhost:5000/api/students/1
+
+### PUT - Update student information
+PUT http://localhost:5000/api/students/2
+Content-Type: application/json
+
+{
+    "name": "Ali Ahmed Updated",
+    "email": "ali.updated@example.com",
+    "section": "BSCS-2A"
+}
+
+### PUT - Update lecture with teacher email
+PUT http://localhost:5000/api/classes/3
+Content-Type: application/json
+
+{
+    "subject": "AI",
+    "teacher": "Sir Qadir",
+    "room": "Lab 2",
+    "day": "monday",
+    "time": "10:00 AM - 11:00 AM",
+    "teacher_email": "qadir.test@example.com"
+}
+
+### GET - Verify updated lectures
+GET http://localhost:5000/api/classes
+
+### POST - Add lecture with section and teacher email
+POST http://localhost:5000/api/classes
+Content-Type: application/json
+
+{
+    "subject": "Machine Learning",
+    "teacher": "Sir Test",
+    "room": "Lab 5",
+    "day": "tuesday",
+    "time": "09:00 AM - 10:00 AM",
+    "section": "BSCS-2A",
+    "teacher_email": "teacher.test@example.com"
+}
+
+### PUT - Update lecture section and teacher email
+PUT http://localhost:5000/api/classes/3
+Content-Type: application/json
+
+{
+    "subject": "AI",
+    "teacher": "Sir Qadir",
+    "room": "Lab 2",
+    "day": "monday",
+    "time": "10:00 AM - 11:00 AM",
+    "section": "BSCS-2A",
+    "teacher_email": "qadir.test@example.com"
+}

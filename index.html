@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart University Timetable System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h1>Smart University Timetable System</h1>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#timetable">Timetable</a>
+            <a href="#add-class">Add Class</a>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-cards">
+
+                <article class="dashboard-card">
+                    <h3>Current Day</h3>
+                    <p id="current-day">Monday</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Current Time</h3>
+                    <p id="current-time">10:00 AM</p>
+                </article>
+
+                <article class="dashboard-card">
+    <h3>Classes Today</h3>
+    <p id="classes-today">0</p>
+</article>
+
+<!-- Total Lectures Card -->
+<article class="dashboard-card">
+    <h3>Total Lectures</h3>
+    <p id="total-lectures">0</p>
+</article>
+
+                <article class="dashboard-card">
+                    <h3>Next Class</h3>
+                    <p id="next-class">No Upcoming Class</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Weekly Timetable Section -->
+        <section id="timetable">
+
+            <h2>Weekly Timetable</h2>
+
+            <!-- Search Timetable -->
+<input
+    type="text"
+    id="search-class"
+    placeholder="Search by subject, teacher, or room..."
+>
+
+<!-- Filter by Day -->
+<select id="filter-day">
+
+    <option value="all">All Days</option>
+    <option value="monday">Monday</option>
+    <option value="tuesday">Tuesday</option>
+    <option value="wednesday">Wednesday</option>
+    <option value="thursday">Thursday</option>
+    <option value="friday">Friday</option>
+
+</select>
+<!-- Clear Search and Filters -->
+<button type="button" id="clear-filters">
+    Clear Filters
+</button>
+
+            <div class="timetable-days">
+
+                <!-- Monday -->
+                <section class="day-column" id="monday">
+
+                   <h3>Monday (<span class="day-count">0</span>)</h3>
+
+                    <article class="class-card">
+
+                        <h4>Programming Fundamentals</h4>
+
+                        <p>Teacher: Dr. Ahmed</p>
+
+                        <p>Room: Lab 1</p>
+
+                        <p>Time: 09:00 AM - 10:00 AM</p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Tuesday -->
+                <section class="day-column" id="tuesday">
+
+                   <h3>Tuesday (<span class="day-count">0</span>)</h3>
+
+                    <p>No classes added yet.</p>
+
+                </section>
+
+
+                <!-- Wednesday -->
+                <section class="day-column" id="wednesday">
+
+                    <h3>Wednesday (<span class="day-count">0</span>)</h3>
+
+                    <p>No classes added yet.</p>
+
+                </section>
+
+
+                <!-- Thursday -->
+                <section class="day-column" id="thursday">
+
+                    <h3>Thursday (<span class="day-count">0</span>)</h3>
+
+                    <p>No classes added yet.</p>
+
+                </section>
+
+
+                <!-- Friday -->
+                <section class="day-column" id="friday">
+
+                    <h3>Friday (<span class="day-count">0</span>)</h3>
+
+                    <p>No classes added yet.</p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Class Section -->
+        
+<section id="add-class">
+    <h2>Add New Class</h2>
+
+    <form id="class-form">
+
+        <label for="subject">Subject Name:</label>
+<input
+    type="text"
+    id="subject"
+    name="subject"
+    placeholder="e.g. Programming Fundamentals"
+    required
+>
+
+      <label for="teacher">Teacher Name:</label>
+<input
+    type="text"
+    id="teacher"
+    name="teacher"
+    placeholder="e.g. Dr. Ahmed"
+    required
+>
+
+<!-- Teacher Email -->
+<label for="teacher-email">Teacher Email</label>
+<input
+    type="email"
+    id="teacher-email"
+    name="teacher_email"
+    placeholder="teacher@example.com"
+>
+
+<!-- Student Section -->
+<label for="section">Student Section</label>
+<input
+    type="text"
+    id="section"
+    name="section"
+    placeholder="e.g. BSCS-2A"
+    required
+>
+
+        <label for="room">Room:</label>
+<input
+    type="text"
+    id="room"
+    name="room"
+    placeholder="e.g. Lab 1"
+    required
+>
+
+        <label for="day">Day:</label>
+        <select id="day" name="day" required>
+            <option value="">Select Day</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+        </select>
+
+        <label for="start-time">Start Time:</label>
+        <input type="time" id="start-time" name="start-time" required>
+
+        <label for="end-time">End Time:</label>
+        <input type="time" id="end-time" name="end-time" required>
+
+        <button type="submit">Add Class</button>
+
+    </form>
+
+    <!-- Student Registration Form -->
+<h2>Register Student</h2>
+
+<form id="student-form">
+
+    <label for="student-name">Student Name:</label>
+    <input
+        type="text"
+        id="student-name"
+        name="name"
+        placeholder="e.g. Ali Ahmed"
+        required
+    >
+
+    <label for="student-email">Student Email:</label>
+    <input
+        type="email"
+        id="student-email"
+        name="email"
+        placeholder="student@example.com"
+        required
+    >
+
+    <label for="student-section">Student Section:</label>
+    <input
+        type="text"
+        id="student-section"
+        name="section"
+        placeholder="e.g. BSCS-2A"
+        required
+    >
+
+    <button type="submit">Register Student</button>
+
+</form>
+
+<!-- Registered Students Section -->
+<section id="registered-students-section">
+
+    <h2>Registered Students</h2>
+
+    <!-- Filter Students by Section -->
+<div class="student-filter">
+
+    <input
+        type="text"
+        id="student-section-filter"
+        placeholder="Enter section (e.g. BSCS-2A)"
+    >
+
+    <button
+        type="button"
+        id="filter-students-btn"
+    >
+        Filter Students
+    </button>
+
+    <button
+        type="button"
+        id="clear-student-filter-btn"
+    >
+        Clear Filter
+    </button>
+
+</div>
+
+    <div id="students-list">
+        <p>Loading students...</p>
+    </div>
+
+</section>
+
+</section>
+
+
+    </main>
+
+
+    <!-- Website Footer -->
+    <footer>
+
+        <p>Smart University Timetable System</p>
+
+    </footer>
+
+
+    <!-- JavaScript Connection -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
