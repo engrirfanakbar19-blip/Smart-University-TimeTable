@@ -1,633 +1,816 @@
 
-/* Basic Reset */
+/* =====================================================
+   SMART UNIVERSITY TIMETABLE SYSTEM
+   MODERN UNIVERSITY SAAS DESIGN SYSTEM
+   ===================================================== */
+
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --primary: #142B4A;
+    --primary-light: #1E416D;
+    --blue: #2563EB;
+    --blue-hover: #1D4ED8;
+    --teal: #0F9D8A;
+
+    --background: #F5F7FB;
+    --surface: #FFFFFF;
+
+    --text: #263449;
+    --muted: #64748B;
+    --border: #E2E8F0;
+
+    --success: #16A36A;
+    --danger: #DC3545;
+
+    --shadow-sm: 0 2px 8px rgba(20, 43, 74, 0.05);
+    --shadow-md: 0 8px 24px rgba(20, 43, 74, 0.08);
+    --shadow-lg: 0 14px 35px rgba(20, 43, 74, 0.12);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+}
+
+
+/* 2. BASIC RESET */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Website Body */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #333;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
-/* Main Content */
-main {
-    width: 90%;
-    max-width: 1200px;
-    margin: 30px auto;
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
 }
 
 
+/* 3. WEBSITE HEADER */
 
-/* Website Header */
 header {
-    background-color: #142d4e;
+    background: var(--primary);
     color: white;
-    padding: 25px 5%;
-    text-align: center;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
 }
 
-/* Website Title */
 header h1 {
-    font-size: 28px;
-    margin-bottom: 15px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
 }
 
-/* Navigation */
 nav {
     display: flex;
-    justify-content: center;
-    gap: 25px;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-/* Navigation Links */
 nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+    color: #E2EAF5;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    transition: 0.25s ease;
 }
 
 nav a:hover {
-    color: #63c5da;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
 }
 
 
+/* 4. MAIN CONTENT */
 
-/* Dashboard Section */
+main {
+    width: 92%;
+    max-width: 1450px;
+    margin: 38px auto;
+}
+
+main > section {
+    margin-bottom: 38px;
+}
+
+section h2 {
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.4px;
+}
+
+
+/* 5. DASHBOARD */
+
 #dashboard {
-    margin-bottom: 40px;
+    margin-bottom: 42px;
 }
 
 #dashboard h2 {
-    margin-bottom: 20px;
-    color: #142d4e;
+    margin-bottom: 22px;
 }
 
-/* Dashboard Cards Layout */
 .dashboard-cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* Individual Dashboard Card */
 .dashboard-card {
-    background-color: white;
+    position: relative;
+    background: var(--surface);
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
 }
 
 .dashboard-card h3 {
-    color: #52677f;
-    font-size: 16px;
-    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
 .dashboard-card p {
-    color: #142d4e;
-    font-size: 22px;
-    font-weight: bold;
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.35;
 }
 
 
+/* 6. WEEKLY TIMETABLE */
 
-/* Weekly Timetable Section */
 #timetable {
-    margin-bottom: 40px;
+    background: transparent;
 }
 
 #timetable h2 {
-    color: #142d4e;
     margin-bottom: 20px;
 }
 
-/* Timetable Day Columns */
+
 .timetable-days {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
 }
 
-/* Individual Day Column */
+
+
 .day-column {
-    background-color: white;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    min-height: 180px;
+    background: var(--surface);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+    min-height: 220px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
 }
 
-/* Day Heading */
+.day-column:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 43, 74, 0.08);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+
+
 .day-column h3 {
-    color: white;
-    background-color: #142d4e;
-    padding: 10px;
+    color: #FFFFFF;
+    background: var(--primary);
+    padding: 14px 10px;
     text-align: center;
-    border-radius: 6px;
-    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(20, 43, 74, 0.12);
 }
 
-/* Lecture Card */
+
+.day-count {
+    color: #BFDBFE;
+}
+
+
+/* 7. LECTURE CARDS */
+
+
 .class-card {
-    background-color: #eaf3ff;
-    padding: 12px;
-    border-left: 4px solid #2878c7;
-    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid var(--blue);
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 6px rgba(20, 43, 74, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.class-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(20, 43, 74, 0.09);
+    border-color: #BFDBFE;
+    border-left-color: var(--blue);
+}
+
+.class-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    background: #E8F1FF;
 }
 
 .class-card h4 {
-    color: #142d4e;
-    margin-bottom: 8px;
+    color: var(--primary);
     font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
 }
 
 .class-card p {
-    font-size: 13px;
+    color: #52647B;
+    font-size: 12px;
     margin-bottom: 5px;
 }
 
 
+/* 8. TODAY'S COLUMN */
 
-/* Add Class Section */
-#add-class {
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    margin-bottom: 40px;
+
+.today-column {
+    border: 2px solid var(--blue);
+    background: #F0F6FF;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.10);
 }
 
-#add-class h2 {
-    color: #142d4e;
+
+.today-column h3 {
+    background: var(--blue);
+}
+
+
+/* 9. CURRENT LECTURE */
+
+
+.active-class {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-left: 5px solid var(--success);
+    box-shadow: 0 4px 12px rgba(15, 157, 138, 0.10);
+}
+
+
+.active-class h4 {
+    color: #147347;
+}
+
+
+/* 10. TIMETABLE SEARCH AND FILTERS */
+
+#search-class,
+#filter-day,
+#clear-filters {
+    min-height: 46px;
     margin-bottom: 20px;
+    border-radius: var(--radius-sm);
 }
 
-/* Form Layout */
-#class-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-/* Form Labels */
-#class-form label {
-    font-weight: bold;
-    color: #333;
-}
-
-/* Input Fields and Dropdown */
-#class-form input,
-#class-form select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    width: 100%;
-}
-
-/* Submit Button */
-#class-form button {
-    background-color: #142d4e;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-#class-form button:hover {
-    background-color: #2878c7;
-}
-
-
-
-/* Website Footer */
-footer {
-    background-color: #142d4e;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-}
-
-footer p {
+#search-class,
+#filter-day {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
     font-size: 14px;
 }
 
+#search-class {
+    width: 48%;
+}
+
+#filter-day {
+    width: 25%;
+    margin-left: 10px;
+}
+
+#clear-filters {
+    padding: 11px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: 0.25s ease;
+}
+
+#clear-filters:hover {
+    background: var(--primary-light);
+}
 
 
-/* Tablet Responsive Design */
-@media (max-width: 1000px) {
+/* 11. SHARED INPUT FOCUS */
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blue) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* 12. ADD CLASS SECTION */
+
+#add-class {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 38px;
+}
+
+#add-class > h2 {
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+}
+
+
+
+
+
+/* 13. LECTURE AND STUDENT FORMS */
+
+#class-form,
+#student-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+    margin-bottom: 35px;
+}
+
+#class-form label,
+#student-form label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 650;
+    align-self: end;
+}
+
+#class-form input,
+#class-form select,
+#student-form input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#class-form input:hover,
+#class-form select:hover,
+#student-form input:hover {
+    border-color: #93B4F5;
+}
+
+#class-form button,
+#student-form button {
+    grid-column: 1 / -1;
+    min-height: 48px;
+    padding: 12px 20px;
+    background: var(--blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+#class-form button:hover,
+#student-form button:hover {
+    background: var(--blue-hover);
+    transform: translateY(-2px);
+}
+
+
+
+/* 14. REGISTERED STUDENTS */
+
+#registered-students-section {
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-top: 30px;
+    box-shadow: var(--shadow-sm);
+}
+
+#registered-students-section h2 {
+    margin-bottom: 20px;
+}
+
+
+/* 15. STUDENT FILTER */
+
+.student-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#student-section-filter {
+    flex: 1;
+    min-width: 200px;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #FAFBFD;
+}
+
+#filter-students-btn,
+#clear-student-filter-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.2s ease;
+}
+
+#filter-students-btn {
+    background: var(--blue);
+}
+
+#filter-students-btn:hover {
+    background: var(--blue-hover);
+}
+
+#clear-student-filter-btn {
+    background: #64748B;
+}
+
+#clear-student-filter-btn:hover {
+    background: #475569;
+}
+
+
+
+/* INDIVIDUAL STUDENT CARDS */
+
+.student-card {
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(20, 43, 74, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-3px);
+    border-color: #BFDBFE;
+    box-shadow: var(--shadow-md);
+}
+
+.student-card h3 {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.student-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 6px 0;
+}
+
+
+
+/* 17. EDIT AND DELETE BUTTONS */
+
+.edit-class-btn,
+.delete-class-btn,
+.edit-student-btn,
+.delete-student-btn {
+    padding: 9px 16px;
+    margin-top: 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 650;
+    transition: background 0.2s ease, transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.edit-class-btn,
+.edit-student-btn {
+    background: var(--blue);
+}
+
+.edit-class-btn:hover,
+.edit-student-btn:hover {
+    background: var(--blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.18);
+}
+
+.delete-class-btn,
+.delete-student-btn {
+    background: var(--danger);
+}
+
+.delete-class-btn:hover,
+.delete-student-btn:hover {
+    background: #B02A37;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(220, 53, 69, 0.18);
+}
+
+
+
+/* 18. EMPTY AND SEARCH MESSAGES */
+
+.no-results-message,
+
+
+.empty-day-message {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+
+.no-results-message {
+    font-weight: 600;
+}
+
+
+/* 19. WEBSITE FOOTER */
+
+footer {
+    background: var(--primary);
+    color: #DCE7F5;
+    text-align: center;
+    padding: 24px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+
+/* 20. TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
 
     .dashboard-cards {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .timetable-days {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    #search-class {
+        width: 45%;
+    }
+
+    #filter-day {
+        width: 25%;
+    }
 }
 
-/* Mobile Responsive Design */
-@media (max-width: 600px) {
+
+/* 21. MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 15px;
+    }
 
     header h1 {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     nav {
-        flex-direction: column;
-        gap: 10px;
+        justify-content: center;
+        gap: 5px;
     }
 
-    .dashboard-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .timetable-days {
-        grid-template-columns: 1fr;
+    nav a {
+        padding: 8px 10px;
+        font-size: 12px;
     }
 
     main {
         width: 94%;
+        margin: 25px auto;
     }
 
-}
-
-
-
-/* Smooth Transitions */
-nav a,
-.dashboard-card,
-.class-card,
-#class-form button {
-    transition: all 0.3s ease;
-}
-
-/* Dashboard Card Hover */
-.dashboard-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-/* Lecture Card Hover */
-.class-card:hover {
-    background-color: #dceaff;
-}
-
-/* Navigation Hover */
-nav a:hover {
-    transform: translateY(-2px);
-}
-
-/* Keyboard Focus for Form Fields */
-#class-form input:focus,
-#class-form select:focus {
-    outline: none;
-    border-color: #2878c7;
-    box-shadow: 0 0 5px rgba(40, 120, 199, 0.3);
-}
-
-
-/* Highlight Today's Timetable Column */
-.today-column {
-    border: 2px solid #2878c7;
-    background-color: #eef6ff;
-}
-
-/* Highlight Today's Heading */
-.today-column h3 {
-    background-color: #2878c7;
-}
-
-
-/* Highlight Current Lecture */
-.active-class {
-    background-color: #d4edda;
-    border-left: 5px solid #28a745;
-}
-
-/* Current Lecture Heading */
-.active-class h4 {
-    color: #155724;
-}
-
-
-/* Delete Class Button */
-.delete-class-btn {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    padding: 7px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 8px;
-    width: 100%;
-}
-
-/* Delete Button Hover */
-.delete-class-btn:hover {
-    background-color: #b02a37;
-}
-
-
-/* Edit Class Button */
-.edit-class-btn {
-    background-color: #2878c7;
-    color: white;
-    border: none;
-    padding: 7px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 8px;
-    width: 100%;
-}
-
-.edit-class-btn:hover {
-    background-color: #1b5b96;
-}
-
-
-/* Timetable Search */
-#search-class {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-#search-class:focus {
-    outline: none;
-    border-color: #2878c7;
-    box-shadow: 0 0 5px rgba(40, 120, 199, 0.3);
-}
-
-
-/* Filter by Day */
-#filter-day {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    background-color: white;
-    cursor: pointer;
-}
-
-#filter-day:focus {
-    outline: none;
-    border-color: #2878c7;
-}
-
-/* Clear Filters Button */
-#clear-filters {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    background-color: #52677f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-#clear-filters:hover {
-    background-color: #142d4e;
-}
-
-/* No Search Results Message */
-.no-results-message {
-    text-align: center;
-    padding: 20px;
-    color: #666;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-/* Empty Day Message */
-.empty-day-message {
-    text-align: center;
-    color: #888;
-    font-size: 14px;
-    padding: 15px;
-}
-
-/* Mobile Responsive Design */
-@media screen and (max-width: 600px) {
-
-    body {
-        padding: 10px;
+    section h2 {
+        font-size: 20px;
     }
 
-    header {
-        padding: 15px;
-        text-align: center;
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 13px;
     }
 
-    .dashboard {
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-card p {
+        font-size: 22px;
+    }
+
+    .timetable-days {
         grid-template-columns: 1fr;
     }
 
-    .timetable {
-        overflow-x: auto;
-    }
-
     .day-column {
-        min-width: 220px;
+        min-height: 150px;
     }
-
-    form {
-        width: 100%;
-    }
-
-    input,
-    select,
-    button {
-        max-width: 100%;
-    }
-}
-
-/* Tablet Responsive Design */
-@media screen and (min-width: 601px) and (max-width: 1024px) {
-
-    .dashboard {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .timetable {
-        overflow-x: auto;
-    }
-
-    .day-column {
-        min-width: 200px;
-    }
-}
-
-/* Mobile Form Layout */
-@media screen and (max-width: 600px) {
-
-    #class-form {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    #class-form input,
-    #class-form select,
-    #class-form button {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    #class-form button {
-        padding: 12px;
-    }
-}
-
-/* Mobile Search and Filter Layout */
-@media screen and (max-width: 600px) {
 
     #search-class,
     #filter-day,
     #clear-filters {
         width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 10px;
+        margin: 0 0 12px;
     }
 
-    #clear-filters {
-        padding: 12px;
+    #add-class,
+    #registered-students-section {
+        padding: 20px 15px;
     }
-}
+
+    #class-form,
+    #student-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #class-form label,
+    #student-form label {
+        align-self: auto;
+    }
+
+    #class-form button,
+    #student-form button {
+        grid-column: 1;
+    }
 
 
-/* Timetable Column Spacing */
-.day-column {
-    padding: 15px;
-    box-sizing: border-box;
-}
+/* 15. STUDENT FILTER */
 
-.class-card {
-    margin-bottom: 12px;
-    overflow-wrap: break-word;
-}
-
-/* Registered Students Section */
-#registered-students-section {
-    margin-top: 30px;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 10px;
-}
-
-/* Student Card */
-.student-card {
-    padding: 15px;
-    margin-bottom: 15px;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-    background-color: #f8f9fa;
-}
-
-/* Student Name */
-.student-card h3 {
-    margin-bottom: 10px;
-    color: #333333;
-}
-
-/* Student Information */
-.student-card p {
-    margin: 6px 0;
-    color: #555555;
-}
-
-/* Delete Student Button */
-.delete-student-btn {
-    margin-top: 10px;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    background-color: #dc3545;
-    color: white;
-    cursor: pointer;
-}
-
-/* Delete Button Hover */
-.delete-student-btn:hover {
-    background-color: #b02a37;
-}
-
-/* Student Section Filter */
 .student-filter {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
-/* Section Filter Input */
 #student-section-filter {
     flex: 1;
     min-width: 200px;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--text);
     font-size: 14px;
 }
 
-/* Filter and Clear Buttons */
 #filter-students-btn,
 #clear-student-filter-btn {
-    padding: 10px 15px;
+    min-height: 44px;
+    padding: 10px 20px;
     border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-/* Filter Button */
 #filter-students-btn {
-    background-color: #007bff;
+    background: var(--blue);
 }
 
 #filter-students-btn:hover {
-    background-color: #0056b3;
+    background: var(--blue-hover);
+    transform: translateY(-2px);
 }
 
-/* Clear Filter Button */
 #clear-student-filter-btn {
-    background-color: #6c757d;
+    background: #64748B;
 }
 
 #clear-student-filter-btn:hover {
-    background-color: #545b62;
+    background: #475569;
+    transform: translateY(-2px);
 }
 
-/* Edit Student Button */
-.edit-student-btn {
-    margin-top: 10px;
-    margin-right: 8px;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    background-color: #007bff;
-    color: white;
-    cursor: pointer;
+
+    footer {
+        padding: 20px 12px;
+    }
 }
 
-/* Edit Button Hover */
-.edit-student-btn:hover {
-    background-color: #0056b3;
+
+/* 22. ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #60A5FA;
+    outline-offset: 3px;
+}
+
+
+/* 23. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
